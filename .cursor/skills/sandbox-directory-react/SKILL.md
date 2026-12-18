@@ -18,7 +18,6 @@ description: >-
 ## Data
 
 - Canonical inventory: `public/agent-sandbox-providers.json`
-- Firecrawl pipeline: `npm run discover:sources` → `npm run sync:providers`; code in `scripts/pipeline/`
 - App loads via `fetch("/agent-sandbox-providers.json")` — served by Vite from `public/`
 - Do **not** import the full JSON into the client bundle
 
@@ -69,10 +68,9 @@ src/
 ## Commands
 
 ```bash
-npm run validate:providers   # Zod-check public/agent-sandbox-providers.json
 npm run dev
 npm run lint
 npm run build
 ```
 
-After updating inventory, run `npm run validate:providers` (or `npm run dev`, which runs it on predev).
+After updating inventory, run `npm run dev` or `npm test` to confirm the app still loads data correctly.

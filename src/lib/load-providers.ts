@@ -40,7 +40,7 @@ export async function loadProviders(
 
   if (!json.every(isSandboxProviderRow)) {
     throw new Response(
-      "Provider inventory failed shape check (re-run npm run validate:providers)",
+      "Provider inventory failed shape check",
       {
         status: 502,
       },
