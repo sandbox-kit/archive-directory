@@ -1,3 +1,4 @@
+import { TagChip } from "@/components/tag-chip";
 import type { SandboxProvider } from "@/types/provider";
 import {
   AVAILABILITY_LABELS,
@@ -8,14 +9,6 @@ import {
 } from "@/lib/provider-filter-labels";
 import { ISOLATION_TECHNOLOGY_LABELS } from "@/schemas/isolation-technologies";
 import { SANDBOX_CAPABILITY_LABELS } from "@/schemas/sandbox-capabilities";
-
-function Chip({ children }: { children: string }) {
-  return (
-    <span className="inline-flex max-w-full truncate rounded-md border border-sk-border bg-sk-bg/80 px-1.5 py-0.5 font-mono text-[0.625rem] tracking-[-0.03em] text-sk-muted sm:text-[0.6875rem]">
-      {children}
-    </span>
-  );
-}
 
 type Props = { provider: SandboxProvider };
 
@@ -60,7 +53,7 @@ export function ProviderMetaChips({ provider }: Props) {
     >
       {chips.map((label) => (
         <li key={label}>
-          <Chip>{label}</Chip>
+          <TagChip label={label} />
         </li>
       ))}
     </ul>

@@ -20,9 +20,30 @@ npm test
 
 | Artifact                                                                     | Role                          |
 | ---------------------------------------------------------------------------- | ----------------------------- |
-| [`public/agent-sandbox-providers.json`](public/agent-sandbox-providers.json) | **Canonical data** for the UI |
+| [`public/agent-sandbox-providers.json`](public/agent-sandbox-providers.json) | **Canonical inventory** for the UI |
+| [`public/provider-company-profiles.json`](public/provider-company-profiles.json) | **Enriched company profiles** (slug → Firecrawl extract) |
 
-Edit that file directly; the app validates minimal shape when loading at runtime.
+Edit inventory directly; company profiles are generated with `npm run enrich:profiles` (one Firecrawl `v2/scrape`+json call per provider, resumable, throttled). The app validates both when loading at runtime.
+
+### Resume enrichment (Cursor Cloud Agent)
+
+**Cloud Agent prompt** (paste into a new Cloud Agent on branch `feat/provider-company-profiles`):
+
+```text
+Run npm run enrich:profiles until inventory source count is 0 or only firecrawl_error without extract. Single process, concurrency 2. FIRECRAWL_API_KEY in env. Commit profiles JSON when done.
+```
+
+1. Export `FIRECRAWL_API_KEY` (local `.env` is gitignored).
+2. Run **one** process: `npm run enrich:profiles` (default `--concurrency 2`). Do not start a second enrich job in parallel.
+3. The queue **skips** rows already marked `source: "firecrawl"` and **retries** `inventory` fallbacks plus failed stubs (`firecrawl_error`).
+4. Do **not** run `npm run profiles:inventory-fallback` to finish Firecrawl work—it backfills inventory rows and must not replace enriched Firecrawl data.
+5. Progress counts:
+
+```bash
+node -e "const p=require('./public/provider-company-profiles.json');const v=Object.values(p);console.log({total:Object.keys(p).length,firecrawl:v.filter(x=>x.source==='firecrawl').length,inventory:v.filter(x=>x.source==='inventory').length,firecrawl_error:v.filter(x=>x.firecrawl_error).length})"
+```
+
+Stop when `inventory` is `0` or only irrecoverable `firecrawl_error` rows remain without `company_description`.
 
 ## Key paths
 
