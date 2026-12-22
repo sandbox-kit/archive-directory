@@ -38,6 +38,15 @@
       ]
     },
     {
+      "source": "/provider-company-profiles.json",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=3600, stale-while-revalidate=86400"
+        }
+      ]
+    },
+    {
       "source": "/agent-sandbox-providers.json",
       "headers": [
         {
