@@ -13948,7 +13948,7 @@
     "product_active": true,
     "ci_runners": false,
     "agent_sandboxes": true,
-    "extracted_at": "2026-12-22T09:02:00.415Z",
+    "extracted_at": "2026-12-22T09:08:47.604Z",
     "scrape_url": "https://docs.katakate.org/k7",
     "source": "inventory",
     "firecrawl_error": "The URL failed to load in the browser with error code \"ERR_TUNNEL_CONNECTION_FAILED\". Firecrawl encountered an internal proxy error while establishing the tunnel. This is an internal Firecrawl proxy error. Please retry or contact support."
@@ -15149,7 +15149,7 @@
     "product_active": true,
     "ci_runners": false,
     "agent_sandboxes": true,
-    "extracted_at": "2026-12-22T09:03:19.347Z",
+    "extracted_at": "2026-12-22T09:08:55.391Z",
     "scrape_url": "https://docs.lightcone.ai/guides/pricing",
     "source": "inventory",
     "firecrawl_error": "DNS resolution failed for hostname \"docs.lightcone.ai\". This means the domain name could not be translated to an IP address. Possible causes: (1) The domain name is misspelled (check for typos), (2) The domain does not exist or has expired, (3) The DNS servers are temporarily unavailable, or (4) The domain was recently registered and DNS has not propagated yet. Please verify the URL is correct and the website exists."
@@ -15459,104 +15459,142 @@
     "source": "firecrawl"
   },
   "litterbox": {
-    "company_description": "Litterbox — Hosted sandbox platforms. Offers linux, container environments.",
+    "company_description": "Litterbox is a Linux sandbox environment catered to the needs of developers, aiming to provide some isolation between a containerized development environment and a host system while ensuring a repeatable and documented development environment.",
     "docs_url": "",
+    "logo_url": "",
     "funding": {
-      "is_bootstrapped": false,
-      "round": "UNKNOWN",
+      "is_bootstrapped": true,
+      "round": "BOOTSTRAPPED",
       "funding_notes": ""
     },
     "services": [
       {
         "name": "Litterbox",
-        "description": "Hosted sandbox platforms",
-        "isolation_summary": "Container sandbox · Container · container",
+        "description": "A Linux sandbox environment that provides isolation for development containers.",
+        "isolation_summary": "Litterbox restricts a development container to access only a single folder on the host system and protects SSH keys with a custom SSH agent.",
         "categories": [
-          "linux",
-          "container"
+          "Development",
+          "Sandbox"
         ]
       }
     ],
     "pricing": {
-      "summary": "Pricing published on the vendor site; open the pricing link below for current plans.",
+      "summary": "Litterbox is free software.",
       "currency": "",
       "billing_models": [],
       "tiers": []
     },
     "product_active": true,
     "ci_runners": false,
-    "agent_sandboxes": true,
-    "extracted_at": "2026-12-22T08:39:58.816Z",
+    "agent_sandboxes": false,
     "scrape_url": "https://litterbox.work",
-    "source": "inventory"
+    "extracted_at": "2026-12-22T09:04:22.775Z",
+    "source": "firecrawl"
   },
   "lizard-sandboxes": {
-    "company_description": "Lizard Sandboxes — Hosted agent sandbox. Offers linux, microvm environments.",
-    "docs_url": "",
+    "company_description": "Lizard provides a platform for deploying apps, databases, and sandboxes, allowing users to manage their deployments efficiently.",
+    "docs_url": "https://lizard.build/docs/",
+    "logo_url": "",
     "funding": {
-      "is_bootstrapped": false,
+      "is_bootstrapped": true,
       "round": "UNKNOWN",
       "funding_notes": ""
     },
     "services": [
       {
-        "name": "Lizard Sandboxes",
-        "description": "Hosted agent sandbox",
-        "isolation_summary": "Firecracker microVM · KVM hardware VM · firecracker",
+        "name": "Sandboxes",
+        "description": "Sandboxes run commands and agent tasks in Firecracker microVMs.",
+        "isolation_summary": "Uses Firecracker microVMs for isolated environments.",
         "categories": [
-          "linux",
-          "microvm"
+          "Remote Code Execution",
+          "Sandbox Hosting"
         ]
       }
     ],
     "pricing": {
-      "summary": "Pricing published on the vendor site; open the pricing link below for current plans.",
-      "currency": "",
-      "billing_models": [],
-      "tiers": []
+      "summary": "Prices vary by sandbox size and account plan, with costs starting at $0.00405 per hour for a Nano sandbox.",
+      "currency": "USD",
+      "billing_models": [
+        "Hourly"
+      ],
+      "tiers": [
+        {
+          "name": "Nano",
+          "fee_display": "$0.00405 per hour",
+          "notes": "0.5 vCPU / 1 GB; 5 GB disk"
+        },
+        {
+          "name": "Mini",
+          "fee_display": "$0.0081 per hour",
+          "notes": "1 vCPU / 2 GB; 10 GB disk"
+        },
+        {
+          "name": "Small",
+          "fee_display": "$0.0162 per hour",
+          "notes": "2 vCPU / 4 GB; 20 GB disk"
+        },
+        {
+          "name": "Medium",
+          "fee_display": "$0.0324 per hour",
+          "notes": "4 vCPU / 8 GB; 40 GB disk"
+        },
+        {
+          "name": "Large",
+          "fee_display": "$0.0648 per hour",
+          "notes": "8 vCPU / 16 GB; 80 GB disk"
+        },
+        {
+          "name": "Big",
+          "fee_display": "$0.1296 per hour",
+          "notes": "16 vCPU / 32 GB; 120 GB disk"
+        }
+      ]
     },
     "product_active": true,
-    "ci_runners": false,
+    "ci_runners": true,
     "agent_sandboxes": true,
-    "extracted_at": "2026-12-22T08:39:58.816Z",
-    "scrape_url": "https://lizard.build/sandboxes",
-    "source": "inventory"
+    "scrape_url": "https://lizard.build/docs/platform/limits",
+    "extracted_at": "2026-12-22T09:04:26.456Z",
+    "source": "firecrawl"
   },
   "llm-sandbox": {
-    "company_description": "LLM Sandbox — Open-source runtimes to self-host. Offers linux, container environments.",
-    "docs_url": "",
+    "company_description": "LLM Sandbox is a lightweight and portable sandbox environment designed to run Large Language Model (LLM) generated code in a safe and isolated mode. It provides a secure execution environment for AI-generated code while offering flexibility in container backends and comprehensive language support.",
+    "docs_url": "https://vndee.github.io/llm-sandbox/",
+    "logo_url": "https://sonarcloud.io/images/project_badges/sonarcloud-light.svg",
     "funding": {
-      "is_bootstrapped": false,
-      "round": "UNKNOWN",
+      "is_bootstrapped": true,
+      "round": "BOOTSTRAPPED",
       "funding_notes": ""
     },
     "services": [
       {
         "name": "LLM Sandbox",
-        "description": "Open-source runtimes to self-host",
-        "isolation_summary": "Container sandbox · Self-hosted runtime · container",
+        "description": "A secure and isolated environment to run Large Language Model generated code safely.",
+        "isolation_summary": "Isolated execution in containers ensures no access to the host system and enforces security policies.",
         "categories": [
-          "linux",
-          "container"
+          "Sandboxing",
+          "Remote Code Execution",
+          "CI Runners"
         ]
       }
     ],
     "pricing": {
-      "summary": "Pricing not indexed in the inventory; check the vendor website.",
+      "summary": "",
       "currency": "",
       "billing_models": [],
       "tiers": []
     },
     "product_active": true,
-    "ci_runners": false,
+    "ci_runners": true,
     "agent_sandboxes": true,
-    "extracted_at": "2026-12-22T08:39:58.816Z",
     "scrape_url": "https://vndee.github.io/llm-sandbox",
-    "source": "inventory"
+    "extracted_at": "2026-12-22T09:04:30.414Z",
+    "source": "firecrawl"
   },
   "lumicage": {
-    "company_description": "LumiCage — CI and ephemeral runners. Offers linux, microvm, ci environments.",
-    "docs_url": "https://lumicage.com/docs/quickstart",
+    "company_description": "LumiCage by LumiCloud provides sandboxes for AI agents, allowing users to execute code in a secure environment.",
+    "docs_url": "https://lumicage.com/docs",
+    "logo_url": "",
     "funding": {
       "is_bootstrapped": false,
       "round": "UNKNOWN",
@@ -15564,32 +15602,46 @@
     },
     "services": [
       {
-        "name": "LumiCage",
-        "description": "CI and ephemeral runners",
-        "isolation_summary": "Firecracker microVM · KVM hardware VM · firecracker",
+        "name": "AI Agent Sandbox",
+        "description": "A secure environment for running AI agents with specific resource allocations, intended for remote code execution.",
+        "isolation_summary": "Provides a secure execution environment with billing per usage, emphasizing no charges for idle time.",
         "categories": [
-          "linux",
-          "microvm",
-          "ci"
+          "Sandbox",
+          "Remote Code Execution",
+          "CI Runners"
         ]
       }
     ],
     "pricing": {
-      "summary": "Pricing published on the vendor site; open the pricing link below for current plans.",
-      "currency": "",
-      "billing_models": [],
-      "tiers": []
+      "summary": "Pay for milliseconds. Not for idle. Paused sandboxes cost storage only.",
+      "currency": "USD",
+      "billing_models": [
+        "Prepaid"
+      ],
+      "tiers": [
+        {
+          "name": "Base",
+          "fee_display": "$0 / month",
+          "notes": "Concurrent 10, 4 vCPU · 8 GiB, Longest run 1 h, Free storage 5 GiB"
+        },
+        {
+          "name": "Pro",
+          "fee_display": "$29 / month",
+          "notes": "Concurrent 50+, 8 vCPU · 16 GiB, Longest run 24 h, Free storage 20 GiB"
+        }
+      ]
     },
     "product_active": true,
-    "ci_runners": false,
+    "ci_runners": true,
     "agent_sandboxes": true,
-    "extracted_at": "2026-12-22T08:39:58.816Z",
-    "scrape_url": "https://lumicage.com",
-    "source": "inventory"
+    "scrape_url": "https://lumicage.com/pricing",
+    "extracted_at": "2026-12-22T09:04:35.743Z",
+    "source": "firecrawl"
   },
   "lybic": {
-    "company_description": "Lybic — Hosted sandbox platforms. Offers linux, windows environments.",
+    "company_description": "Lybic provides plug-and-play solutions for building and managing agents that operate both on computers and smartphones, enabling seamless integration with existing models and tools.",
     "docs_url": "https://docs.lybic.cn/en",
+    "logo_url": "https://www.lybic.ai/_next/static/media/lybic.9ed3f6fd.svg",
     "funding": {
       "is_bootstrapped": false,
       "round": "UNKNOWN",
@@ -15597,159 +15649,401 @@
     },
     "services": [
       {
-        "name": "Lybic",
-        "description": "Hosted sandbox platforms",
-        "isolation_summary": "Hyper-V isolation · hyperv",
+        "name": "Sandbox",
+        "description": "Lybic's sandbox allows users to create isolated environments for running code with full control over operations.",
+        "isolation_summary": "Sandboxes are secure and provide controlled environments for various tasks without vendor lock-in.",
         "categories": [
-          "linux",
-          "windows"
+          "sandbox",
+          "remote code execution",
+          "CI runners"
         ]
       }
     ],
     "pricing": {
-      "summary": "Pricing published on the vendor site; open the pricing link below for current plans.",
-      "currency": "",
-      "billing_models": [],
-      "tiers": []
+      "summary": "Lybic offers four pricing tiers: Free, Basic, Pro, and Enterprise.",
+      "currency": "USD",
+      "billing_models": [
+        "monthly",
+        "custom"
+      ],
+      "tiers": [
+        {
+          "name": "Free",
+          "fee_display": "$0",
+          "notes": "5 instance hours, 5 agent credits, 2 concurrent instances."
+        },
+        {
+          "name": "Basic",
+          "fee_display": "$19 / month",
+          "notes": "50 instance hours, 25 agent credits, 5 concurrent instances."
+        },
+        {
+          "name": "Pro",
+          "fee_display": "$49 / month",
+          "notes": "250 instance hours, 50 agent credits, 10 concurrent instances."
+        },
+        {
+          "name": "Enterprise",
+          "fee_display": "Custom",
+          "notes": "Contact us for customized solutions and special pricing."
+        }
+      ]
     },
     "product_active": true,
-    "ci_runners": false,
+    "ci_runners": true,
     "agent_sandboxes": true,
-    "extracted_at": "2026-12-22T08:39:58.816Z",
     "scrape_url": "https://www.lybic.ai",
-    "source": "inventory"
+    "extracted_at": "2026-12-22T09:04:40.383Z",
+    "source": "firecrawl"
   },
   "machine0": {
-    "company_description": "Machine0 — Other / verify category. Offers linux, ci, gpu environments.",
-    "docs_url": "https://docs.machine0.io",
+    "company_description": "Machine0 provides a platform for building, hosting, and running compute-intensive applications using various virtual machine configurations, including CPU and GPU options, with flexible billing based on usage.",
+    "docs_url": "https://docs.machine0.io/llms.txt",
+    "logo_url": "",
     "funding": {
-      "is_bootstrapped": false,
-      "round": "UNKNOWN",
+      "is_bootstrapped": true,
+      "round": "BOOTSTRAPPED",
       "funding_notes": ""
     },
     "services": [
       {
-        "name": "Machine0",
-        "description": "Other / verify category",
-        "isolation_summary": "Managed sandbox runtime · Sandbox runtime · VM",
+        "name": "CPU VMs",
+        "description": "Flexible virtual machines with various sizes and configurations for general computing tasks.",
+        "isolation_summary": "Dedicated environment with per-minute billing, ensuring isolation between instances.",
         "categories": [
-          "linux",
-          "ci",
-          "gpu"
+          "Compute",
+          "Virtual Machines"
+        ]
+      },
+      {
+        "name": "GPU VMs",
+        "description": "High-performance GPU instances for intensive machine learning and graphical tasks.",
+        "isolation_summary": "Isolated GPU-enabled environments, allowing for high computational power.",
+        "categories": [
+          "Compute",
+          "GPU Instances"
         ]
       }
     ],
     "pricing": {
-      "summary": "Pricing published on the vendor site; open the pricing link below for current plans.",
-      "currency": "",
-      "billing_models": [],
-      "tiers": []
+      "summary": "Per-minute billing with no commitments, available in multiple sizes for CPU and GPU instances.",
+      "currency": "USD",
+      "billing_models": [
+        "Per-minute",
+        "Hourly"
+      ],
+      "tiers": [
+        {
+          "name": "small",
+          "fee_display": "$0.013/hour",
+          "notes": "1 vCPU, 1 GB RAM, 25 GB Disk"
+        },
+        {
+          "name": "medium",
+          "fee_display": "$0.034/hour",
+          "notes": "2 vCPU, 2 GB RAM, 60 GB Disk"
+        },
+        {
+          "name": "large",
+          "fee_display": "$0.052/hour",
+          "notes": "2 vCPU, 4 GB RAM, 80 GB Disk"
+        },
+        {
+          "name": "xl",
+          "fee_display": "$0.104/hour",
+          "notes": "4 vCPU, 8 GB RAM, 160 GB Disk"
+        },
+        {
+          "name": "xxl",
+          "fee_display": "$0.208/hour",
+          "notes": "8 vCPU, 16 GB RAM, 320 GB Disk"
+        },
+        {
+          "name": "large-nvme",
+          "fee_display": "$0.061/hour",
+          "notes": "2 vCPU, 4 GB RAM, 80 GB Disk with NVMe"
+        },
+        {
+          "name": "xl-nvme",
+          "fee_display": "$0.121/hour",
+          "notes": "4 vCPU, 8 GB RAM, 160 GB Disk with NVMe"
+        },
+        {
+          "name": "xxl-nvme",
+          "fee_display": "$0.243/hour",
+          "notes": "8 vCPU, 16 GB RAM, 320 GB Disk with NVMe"
+        },
+        {
+          "name": "xl-premium",
+          "fee_display": "$0.236/hour",
+          "notes": "4 vCPU, 8 GB RAM with dedicated vCPUs"
+        },
+        {
+          "name": "xxl-premium",
+          "fee_display": "$0.473/hour",
+          "notes": "8 vCPU, 16 GB RAM with dedicated vCPUs"
+        },
+        {
+          "name": "xxxl",
+          "fee_display": "$0.825/hour",
+          "notes": "16 vCPU, 64 GB RAM, 200 GB Disk"
+        },
+        {
+          "name": "4xl",
+          "fee_display": "$1.980/hour",
+          "notes": "32 vCPU, 128 GB RAM, 480 GB Disk"
+        },
+        {
+          "name": "5xl",
+          "fee_display": "$2.970/hour",
+          "notes": "48 vCPU, 192 GB RAM, 720 GB Disk"
+        },
+        {
+          "name": "6xl",
+          "fee_display": "$3.714/hour",
+          "notes": "60 vCPU, 240 GB RAM, 900 GB Disk"
+        },
+        {
+          "name": "gpu-4000ada-1",
+          "fee_display": "$0.836/hour",
+          "notes": "1x RTX 4000 Ada with 32 GB RAM"
+        },
+        {
+          "name": "gpu-l40s-1",
+          "fee_display": "$1.727/hour",
+          "notes": "1x L40S with 64 GB RAM"
+        },
+        {
+          "name": "gpu-6000ada-1",
+          "fee_display": "$1.727/hour",
+          "notes": "1x RTX 6000 Ada with 64 GB RAM"
+        },
+        {
+          "name": "gpu-mi300x-1",
+          "fee_display": "$2.849/hour",
+          "notes": "1x MI300X with 240 GB RAM"
+        },
+        {
+          "name": "gpu-h100-1",
+          "fee_display": "$4.851/hour",
+          "notes": "1x H100 with 240 GB RAM"
+        },
+        {
+          "name": "gpu-h200-1",
+          "fee_display": "$4.917/hour",
+          "notes": "1x H200 with 240 GB RAM"
+        },
+        {
+          "name": "gpu-mi300x-8",
+          "fee_display": "$22.792/hour",
+          "notes": "8x MI300X with 1,920 GB RAM"
+        },
+        {
+          "name": "gpu-h100-8",
+          "fee_display": "$38.808/hour",
+          "notes": "8x H100 with 1,920 GB RAM"
+        },
+        {
+          "name": "gpu-h200-8",
+          "fee_display": "$39.336/hour",
+          "notes": "8x H200 with 1,920 GB RAM"
+        }
+      ]
     },
     "product_active": true,
     "ci_runners": false,
-    "agent_sandboxes": true,
-    "extracted_at": "2026-12-22T08:39:58.816Z",
-    "scrape_url": "https://machine0.io",
-    "source": "inventory"
+    "agent_sandboxes": false,
+    "scrape_url": "https://docs.machine0.io/introduction/pricing.md",
+    "extracted_at": "2026-12-22T09:04:47.755Z",
+    "source": "firecrawl"
   },
   "mandala-computer": {
-    "company_description": "Mandala Computer — CI and ephemeral runners. Offers linux, ci environments.",
+    "company_description": "Mandala Computer provides a platform for building, hosting, and selling virtual machines and sandbox environments with customizable resource pools for development and production teams.",
     "docs_url": "https://app.mandala.computer/docs",
+    "logo_url": "",
     "funding": {
-      "is_bootstrapped": false,
-      "round": "UNKNOWN",
+      "is_bootstrapped": true,
+      "round": "BOOTSTRAPPED",
       "funding_notes": ""
     },
     "services": [
       {
-        "name": "Mandala Computer",
-        "description": "CI and ephemeral runners",
-        "isolation_summary": "VM",
+        "name": "Solo",
+        "description": "Best for solo builders, personal agents",
+        "isolation_summary": "Each computer is a genuine virtual machine behind hardware virtualization, its own kernel, its own network policy, isolated from each other and other customers.",
         "categories": [
-          "linux",
-          "ci"
+          "Virtual Machine",
+          "Sandbox"
+        ]
+      },
+      {
+        "name": "Studio",
+        "description": "Best for small teams and agencies",
+        "isolation_summary": "Each computer is a genuine virtual machine behind hardware virtualization, its own kernel, its own network policy, isolated from each other and other customers.",
+        "categories": [
+          "Virtual Machine",
+          "Sandbox"
+        ]
+      },
+      {
+        "name": "Swarm",
+        "description": "Best for production teams at scale",
+        "isolation_summary": "Each computer is a genuine virtual machine behind hardware virtualization, its own kernel, its own network policy, isolated from each other and other customers.",
+        "categories": [
+          "Virtual Machine",
+          "Sandbox"
+        ]
+      },
+      {
+        "name": "Pay as you go",
+        "description": "Prepaid credits billed by the second while your computers run",
+        "isolation_summary": "Each computer is a genuine virtual machine behind hardware virtualization, its own kernel, its own network policy, isolated from each other and other customers.",
+        "categories": [
+          "Virtual Machine",
+          "Sandbox"
         ]
       }
     ],
     "pricing": {
-      "summary": "Pricing published on the vendor site; open the pricing link below for current plans.",
-      "currency": "",
-      "billing_models": [],
-      "tiers": []
+      "summary": "Monthly pricing plans with a pool of resources for virtual machines",
+      "currency": "USD",
+      "billing_models": [
+        "Monthly Subscription",
+        "Pay-as-you-go"
+      ],
+      "tiers": [
+        {
+          "name": "Solo",
+          "fee_display": "$29 / month",
+          "notes": "Up to 4 computers, 1 seat, and defined resource limits."
+        },
+        {
+          "name": "Studio",
+          "fee_display": "$99 / month",
+          "notes": "Up to 16 computers, 5 seats, and increased resource limits."
+        },
+        {
+          "name": "Swarm",
+          "fee_display": "$399 / month",
+          "notes": "Up to 32 computers, 25 seats, and maximum resource limits."
+        },
+        {
+          "name": "Pay as you go",
+          "fee_display": "$0.12 / hour",
+          "notes": "Billed by the second for a Standard computer."
+        }
+      ]
     },
     "product_active": true,
-    "ci_runners": false,
+    "ci_runners": true,
     "agent_sandboxes": true,
-    "extracted_at": "2026-12-22T08:39:58.816Z",
-    "scrape_url": "https://mandala.computer",
-    "source": "inventory"
+    "scrape_url": "https://mandala.computer/pricing",
+    "extracted_at": "2026-12-22T09:04:49.157Z",
+    "source": "firecrawl"
   },
   "maritime-sandboxes": {
-    "company_description": "Maritime Sandboxes — Hosted sandbox platforms. Offers linux environments.",
-    "docs_url": "https://maritime.sh/docs/ephemeral-sandboxes",
+    "company_description": "Maritime offers isolated virtual machines for running code on demand, as well as persistent sandboxes and reusable agent boxes, enabling developers to build and test applications in secure environments.",
+    "docs_url": "https://maritime.sh/docs",
+    "logo_url": "",
     "funding": {
-      "is_bootstrapped": false,
-      "round": "UNKNOWN",
+      "is_bootstrapped": true,
+      "round": "BOOTSTRAPPED",
       "funding_notes": ""
     },
     "services": [
       {
-        "name": "Maritime Sandboxes",
-        "description": "Hosted sandbox platforms",
-        "isolation_summary": "VM",
+        "name": "Virtual Machines",
+        "description": "Isolated Linux micro-VMs that end with their disk when idle or at a time limit.",
+        "isolation_summary": "Each micro-VM is isolated with its own kernel and ended when idle for specified duration or reached time limit.",
         "categories": [
-          "linux"
+          "Cloud Computing",
+          "Virtual Machines"
+        ]
+      },
+      {
+        "name": "Agent Boxes",
+        "description": "Persistent sandboxes designed for longer-running tasks and to keep files between runs.",
+        "isolation_summary": "Agent boxes provide isolation and file persistence across runs, suitable for tasks that require state retention.",
+        "categories": [
+          "Cloud Computing",
+          "Persistent Sandboxes"
         ]
       }
     ],
     "pricing": {
-      "summary": "Pricing not indexed in the inventory; check the vendor website.",
-      "currency": "",
-      "billing_models": [],
-      "tiers": []
+      "summary": "Pricing starts at $0.0055 per vCPU-hour plus $0.00275 per GB-hour while running. Disk is included, and different sizes have distinct rates.",
+      "currency": "USD",
+      "billing_models": [
+        "Pay-as-you-go"
+      ],
+      "tiers": [
+        {
+          "name": "Small",
+          "fee_display": "$0.022 per hour",
+          "notes": "2 vCPU, 4 GB RAM, 12 GB Disk."
+        },
+        {
+          "name": "Medium",
+          "fee_display": "$0.044 per hour",
+          "notes": "4 vCPU, 8 GB RAM, 50 GB Disk."
+        },
+        {
+          "name": "Large",
+          "fee_display": "$0.088 per hour",
+          "notes": "8 vCPU, 16 GB RAM, 125 GB Disk."
+        },
+        {
+          "name": "Xlarge",
+          "fee_display": "$0.176 per hour",
+          "notes": "16 vCPU, 32 GB RAM, 250 GB Disk."
+        }
+      ]
     },
     "product_active": true,
-    "ci_runners": false,
+    "ci_runners": true,
     "agent_sandboxes": true,
-    "extracted_at": "2026-12-22T08:39:58.816Z",
-    "scrape_url": "https://maritime.sh",
-    "source": "inventory"
+    "scrape_url": "https://maritime.sh/docs/ephemeral-sandboxes",
+    "extracted_at": "2026-12-22T09:04:55.140Z",
+    "source": "firecrawl"
   },
   "mcp-sandbox-computer-vm-for-ai": {
-    "company_description": "MCP Sandbox Computer VM for AI — Open source / self-hosted sandbox. Offers linux, container environments.",
-    "docs_url": "",
+    "company_description": "MCP Sandbox Computer VM for AI provides manageable Linux computers specifically designed for AI agents, featuring a dashboard for lifecycle management, stability, and various backend options including Docker and Fly Machines.",
+    "docs_url": "https://docs.github.com/en",
+    "logo_url": "https://github.githubassets.com/assets/logo.svg",
     "funding": {
-      "is_bootstrapped": false,
-      "round": "UNKNOWN",
+      "is_bootstrapped": true,
+      "round": "BOOTSTRAPPED",
       "funding_notes": ""
     },
     "services": [
       {
-        "name": "MCP Sandbox Computer VM for AI",
-        "description": "Open source / self-hosted sandbox",
-        "isolation_summary": "Container sandbox · Container · container",
+        "name": "MCP Sandbox Computer",
+        "description": "Named, manageable Linux computers for AI agents — via MCP.",
+        "isolation_summary": "The agent communicates with the sandbox over MCP, ensuring sensitive information is not exposed within the sandbox.",
         "categories": [
-          "linux",
-          "container"
+          "Sandbox",
+          "Remote Code Execution",
+          "CI Runners"
         ]
       }
     ],
     "pricing": {
-      "summary": "Pricing not indexed in the inventory; check the vendor website.",
+      "summary": "",
       "currency": "",
       "billing_models": [],
       "tiers": []
     },
     "product_active": true,
-    "ci_runners": false,
+    "ci_runners": true,
     "agent_sandboxes": true,
-    "extracted_at": "2026-12-22T08:39:58.816Z",
     "scrape_url": "https://github.com/flujo-app/mcp-sandbox-computer-vm-for-ai",
-    "source": "inventory"
+    "extracted_at": "2026-12-22T09:04:55.538Z",
+    "source": "firecrawl"
   },
   "mcpguard-dynamic": {
-    "company_description": "mcpguard-dynamic — Open source / self-hosted sandbox. Offers linux environments.",
-    "docs_url": "",
+    "company_description": "Kernel-level eBPF sandbox for securing LLM agent tool calls made through the Model Context Protocol (MCP). MCPGuard sits as a transparent proxy between an MCP client (the agent / runner) and an MCP server subprocess, applying three layered defenses to every tool invocation.",
+    "docs_url": "https://docs.github.com/en",
+    "logo_url": "https://github.githubassets.com/images/modules/logos_page/GitHub-Mark.png",
     "funding": {
       "is_bootstrapped": false,
       "round": "UNKNOWN",
@@ -15757,60 +16051,85 @@
     },
     "services": [
       {
-        "name": "mcpguard-dynamic",
-        "description": "Open source / self-hosted sandbox",
-        "isolation_summary": "Kernel eBPF",
+        "name": "MCPGuard",
+        "description": "Kernel-level sandboxing for LLM agent tool calls made through the Model Context Protocol (MCP).",
+        "isolation_summary": "Three layered defenses: capability policies at the system-call boundary, application-level inspection of tool-call arguments, and OS-level enforcement via eBPF programs.",
         "categories": [
-          "linux"
+          "sandbox",
+          "remote code execution",
+          "security"
         ]
       }
     ],
     "pricing": {
-      "summary": "Pricing published on the vendor site; open the pricing link below for current plans.",
+      "summary": "",
       "currency": "",
       "billing_models": [],
       "tiers": []
     },
     "product_active": true,
-    "ci_runners": false,
+    "ci_runners": true,
     "agent_sandboxes": true,
-    "extracted_at": "2026-12-22T08:39:58.816Z",
     "scrape_url": "https://github.com/meta/mcpguard-dynamic",
-    "source": "inventory"
+    "extracted_at": "2026-12-22T09:05:01.992Z",
+    "source": "firecrawl"
   },
   "microsandbox": {
-    "company_description": "Microsandbox — Open-source runtimes to self-host. Offers linux, microvm, container, ci environments.",
-    "docs_url": "https://docs.microsandbox.dev",
+    "company_description": "Microsandbox provides a flexible platform for running isolated workloads in local, cloud, or bring-your-own-cloud environments. It enables users to manage multiple sandboxes with various configurations for development and testing purposes.",
+    "docs_url": "https://docs.microsandbox.dev/",
+    "logo_url": "https://microsandbox.dev/images/microsandbox-mark-dotmatrix-dark.svg",
     "funding": {
-      "is_bootstrapped": false,
-      "round": "UNKNOWN",
-      "funding_notes": "Product Hunt launch"
+      "is_bootstrapped": true,
+      "round": "BOOTSTRAPPED",
+      "funding_notes": ""
     },
     "services": [
       {
-        "name": "Microsandbox",
-        "description": "Open-source runtimes to self-host",
-        "isolation_summary": "Firecracker microVM · Container sandbox · KVM hardware VM",
+        "name": "Microsandbox Runtime",
+        "description": "An isolated environment using own-kernel microVMS for running untrusted code.",
+        "isolation_summary": "Own-kernel microVMS for untrusted code execution, providing a secure environment.",
         "categories": [
-          "linux",
-          "microvm",
-          "container",
-          "ci"
+          "Sandbox",
+          "Remote Code Execution"
         ]
       }
     ],
     "pricing": {
-      "summary": "Pricing published on the vendor site; open the pricing link below for current plans.",
-      "currency": "",
-      "billing_models": [],
-      "tiers": []
+      "summary": "Starting at $20/month.",
+      "currency": "USD",
+      "billing_models": [
+        "monthly",
+        "usage-based"
+      ],
+      "tiers": [
+        {
+          "name": "Free Trial",
+          "fee_display": "$0/trial",
+          "notes": "3 running sandboxes, up to 2 vCPU / 1 GiB RAM."
+        },
+        {
+          "name": "Builder",
+          "fee_display": "$20/month",
+          "notes": "1,000 running sandboxes, up to 16 vCPU / 16 GiB RAM."
+        },
+        {
+          "name": "Teams",
+          "fee_display": "$200/month",
+          "notes": "10,000 running sandboxes, up to 32 vCPU / 32 GiB RAM."
+        },
+        {
+          "name": "Enterprise",
+          "fee_display": "custom",
+          "notes": "Custom sandbox capacity and committed usage."
+        }
+      ]
     },
     "product_active": true,
-    "ci_runners": false,
+    "ci_runners": true,
     "agent_sandboxes": true,
-    "extracted_at": "2026-12-22T08:39:58.816Z",
-    "scrape_url": "https://microsandbox.dev",
-    "source": "inventory"
+    "scrape_url": "https://microsandbox.dev/pricing",
+    "extracted_at": "2026-12-22T09:09:00.211Z",
+    "source": "firecrawl"
   },
   "microsandbox-reef": {
     "company_description": "microsandbox-reef — Other / verify category. Offers microvm environments.",

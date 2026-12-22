@@ -27,6 +27,12 @@ Edit inventory directly; company profiles are generated with `npm run enrich:pro
 
 ### Resume enrichment (Cursor Cloud Agent)
 
+**Cloud Agent prompt** (paste into a new Cloud Agent on branch `feat/provider-company-profiles`):
+
+```text
+Run npm run enrich:profiles until inventory source count is 0 or only firecrawl_error without extract. Single process, concurrency 2. FIRECRAWL_API_KEY in env. Commit profiles JSON when done.
+```
+
 1. Export `FIRECRAWL_API_KEY` (local `.env` is gitignored).
 2. Run **one** process: `npm run enrich:profiles` (default `--concurrency 2`). Do not start a second enrich job in parallel.
 3. The queue **skips** rows already marked `source: "firecrawl"` and **retries** `inventory` fallbacks plus failed stubs (`firecrawl_error`).
