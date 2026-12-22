@@ -9572,54 +9572,6 @@
     "last_verified_at": "2026-12-18T11:38:11.555Z"
   },
   {
-    "slug": "froog-quicksand",
-    "name": "froog Quicksand",
-    "website": "https://froogcorp.com/quicksand",
-    "profile": null,
-    "display_name": "froog Quicksand",
-    "category_guess": "Hosted sandbox platforms",
-    "offering_type": "hosted",
-    "availability": "public",
-    "launch_stage": "unknown",
-    "sandbox_capabilities": [
-      "linux",
-      "microvm"
-    ],
-    "isolation_technologies": [
-      "firecracker",
-      "kvm"
-    ],
-    "isolation": [
-      "Firecracker microVM",
-      "KVM hardware VM",
-      "QEMU/KVM VM"
-    ],
-    "docs": [
-      {
-        "description": "Documentation hub",
-        "link": "https://froogcorp.com/docs"
-      },
-      {
-        "description": "Isolation / security documentation",
-        "link": "https://froogcorp.com/docs/security"
-      },
-      {
-        "description": "Pricing / billing",
-        "link": "https://froogcorp.com/pricing"
-      },
-      {
-        "description": "Status page",
-        "link": "https://froogcorp.com/status"
-      },
-      {
-        "description": "Terms of service",
-        "link": "https://froogcorp.com/terms"
-      }
-    ],
-    "provider_status": "active",
-    "last_verified_at": "2026-12-18T11:38:11.575Z"
-  },
-  {
     "slug": "gbox",
     "name": "GBOX",
     "website": "https://gbox.ai/home",
@@ -12247,51 +12199,6 @@
     ]
   },
   {
-    "slug": "k7",
-    "name": "k7",
-    "website": "https://katakate.org",
-    "profile": null,
-    "display_name": "k7",
-    "category_guess": "Hosted sandbox platforms",
-    "offering_type": "hosted",
-    "availability": "public",
-    "launch_stage": "unknown",
-    "sandbox_capabilities": [
-      "linux",
-      "microvm",
-      "container"
-    ],
-    "isolation_technologies": [
-      "firecracker",
-      "container",
-      "kvm",
-      "kata"
-    ],
-    "isolation": [
-      "Firecracker microVM",
-      "Container sandbox",
-      "KVM hardware VM",
-      "Kata containers",
-      "Kata Containers or k7d microVM"
-    ],
-    "docs": [
-      {
-        "description": "Documentation hub",
-        "link": "https://docs.katakate.org/k7"
-      },
-      {
-        "description": "Isolation / security documentation",
-        "link": "https://docs.katakate.org/k7/concepts/architecture.md"
-      },
-      {
-        "description": "Pricing / billing",
-        "link": "https://github.com/Katakate/k7/blob/main/LICENSE"
-      }
-    ],
-    "provider_status": "active",
-    "last_verified_at": "2026-12-18T11:38:11.579Z"
-  },
-  {
     "slug": "kasm-workspaces",
     "name": "Kasm Workspaces",
     "website": "https://kasm.com",
@@ -13370,47 +13277,6 @@
       {
         "description": "Terms of service",
         "link": "https://lifo.sh/terms"
-      }
-    ],
-    "provider_status": "active",
-    "last_verified_at": "2026-12-18T11:38:11.580Z"
-  },
-  {
-    "slug": "lightcone",
-    "name": "Lightcone",
-    "website": "https://lightcone.ai",
-    "profile": null,
-    "display_name": "Lightcone",
-    "category_guess": "Hosted sandbox platforms",
-    "offering_type": "hosted",
-    "availability": "unknown",
-    "launch_stage": "unknown",
-    "sandbox_capabilities": [
-      "linux"
-    ],
-    "isolation": [
-      "Virtual machine"
-    ],
-    "docs": [
-      {
-        "description": "Documentation hub",
-        "link": "https://docs.lightcone.ai"
-      },
-      {
-        "description": "Isolation / security documentation",
-        "link": "https://docs.lightcone.ai/guides/security"
-      },
-      {
-        "description": "Pricing / billing",
-        "link": "https://docs.lightcone.ai/guides/pricing"
-      },
-      {
-        "description": "Status page",
-        "link": "https://tzafon.instatus.com"
-      },
-      {
-        "description": "Terms of service",
-        "link": "https://lightcone.ai/terms_of_service"
       }
     ],
     "provider_status": "active",
@@ -23317,49 +23183,6 @@
       {
         "description": "Terms of service",
         "link": "https://vela-secure.vercel.app/terms"
-      }
-    ],
-    "provider_status": "active",
-    "last_verified_at": "2026-12-18T11:38:11.589Z"
-  },
-  {
-    "slug": "ventaw",
-    "name": "Ventaw",
-    "website": "https://www.ventaw.com",
-    "profile": null,
-    "display_name": "Ventaw",
-    "category_guess": "Hosted sandbox platforms",
-    "offering_type": "hosted",
-    "availability": "public",
-    "launch_stage": "unknown",
-    "sandbox_capabilities": [
-      "linux",
-      "microvm"
-    ],
-    "isolation_technologies": [
-      "firecracker",
-      "kvm"
-    ],
-    "isolation": [
-      "Firecracker microVM",
-      "KVM hardware VM"
-    ],
-    "docs": [
-      {
-        "description": "Documentation hub",
-        "link": "https://www.ventaw.com/docs"
-      },
-      {
-        "description": "Isolation / security documentation",
-        "link": "https://www.ventaw.com"
-      },
-      {
-        "description": "Pricing / billing",
-        "link": "https://www.ventaw.com/docs/billing"
-      },
-      {
-        "description": "Terms of service",
-        "link": "https://www.ventaw.com/terms"
       }
     ],
     "provider_status": "active",

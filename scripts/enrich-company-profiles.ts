@@ -1,5 +1,5 @@
 /**
- * One Firecrawl v2 scrape+json per provider (max 451 API calls).
+ * One Firecrawl v2 scrape+json per provider (max 447 API calls).
  * Resumes from public/provider-company-profiles.json — skips successful Firecrawl rows;
  * re-scrapes inventory fallbacks and failed stubs.
  *

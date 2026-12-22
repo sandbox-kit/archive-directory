@@ -10740,39 +10740,6 @@
     "extracted_at": "2026-12-22T08:55:59.704Z",
     "source": "firecrawl"
   },
-  "froog-quicksand": {
-    "company_description": "froog Quicksand — Hosted sandbox platforms. Offers linux, microvm environments.",
-    "docs_url": "https://froogcorp.com/docs",
-    "funding": {
-      "is_bootstrapped": false,
-      "round": "UNKNOWN",
-      "funding_notes": ""
-    },
-    "services": [
-      {
-        "name": "froog Quicksand",
-        "description": "Hosted sandbox platforms",
-        "isolation_summary": "Firecracker microVM · KVM hardware VM · QEMU/KVM VM",
-        "categories": [
-          "linux",
-          "microvm"
-        ]
-      }
-    ],
-    "pricing": {
-      "summary": "Pricing published on the vendor site; open the pricing link below for current plans.",
-      "currency": "",
-      "billing_models": [],
-      "tiers": []
-    },
-    "product_active": true,
-    "ci_runners": false,
-    "agent_sandboxes": true,
-    "extracted_at": "2026-12-22T17:09:08.162Z",
-    "scrape_url": "https://froogcorp.com/docs",
-    "source": "inventory",
-    "firecrawl_error": "The URL failed to load in the browser with error code \"ERR_TUNNEL_CONNECTION_FAILED\". Firecrawl encountered an internal proxy error while establishing the tunnel. This is an internal Firecrawl proxy error. Please retry or contact support."
-  },
   "gbox": {
     "company_description": "GBOX offers a platform for AI operations, providing various sandbox environments and tools to facilitate integration and development.",
     "docs_url": "https://docs.gbox.ai/",
@@ -13919,40 +13886,6 @@
     "extracted_at": "2026-12-22T09:01:25.838Z",
     "source": "firecrawl"
   },
-  "k7": {
-    "company_description": "k7 — Hosted sandbox platforms. Offers linux, microvm, container environments.",
-    "docs_url": "https://docs.katakate.org/k7",
-    "funding": {
-      "is_bootstrapped": false,
-      "round": "UNKNOWN",
-      "funding_notes": ""
-    },
-    "services": [
-      {
-        "name": "k7",
-        "description": "Hosted sandbox platforms",
-        "isolation_summary": "Firecracker microVM · Container sandbox · KVM hardware VM",
-        "categories": [
-          "linux",
-          "microvm",
-          "container"
-        ]
-      }
-    ],
-    "pricing": {
-      "summary": "Pricing published on the vendor site; open the pricing link below for current plans.",
-      "currency": "",
-      "billing_models": [],
-      "tiers": []
-    },
-    "product_active": true,
-    "ci_runners": false,
-    "agent_sandboxes": true,
-    "extracted_at": "2026-12-22T17:09:46.900Z",
-    "scrape_url": "https://docs.katakate.org/k7",
-    "source": "inventory",
-    "firecrawl_error": "The scrape operation timed out before completing. This happens when a page takes too long to load, render, or process. Possible causes: (1) The website is slow or unresponsive, (2) The page has heavy JavaScript that takes time to execute, (3) The page is very large or has many resources to load, (4) Network latency is high. To fix this, try increasing the timeout parameter in your scrape request, or if using actions, ensure your selectors are correct and the page is ready before actions are executed."
-  },
   "kasm-workspaces": {
     "company_description": "Kasm Workspaces offers a platform for secure remote workspaces, providing solutions such as browser isolation, app streaming, and secure remote access. Their offerings cater to various needs, including enterprise-level environments and non-commercial use cases.",
     "docs_url": "https://docs.kasm.com/docs/",
@@ -15121,38 +15054,6 @@
     "scrape_url": "https://lifo.sh/pricing",
     "extracted_at": "2026-12-22T09:03:25.000Z",
     "source": "firecrawl"
-  },
-  "lightcone": {
-    "company_description": "Lightcone — Hosted sandbox platforms. Offers linux environments.",
-    "docs_url": "https://docs.lightcone.ai",
-    "funding": {
-      "is_bootstrapped": false,
-      "round": "UNKNOWN",
-      "funding_notes": ""
-    },
-    "services": [
-      {
-        "name": "Lightcone",
-        "description": "Hosted sandbox platforms",
-        "isolation_summary": "Virtual machine",
-        "categories": [
-          "linux"
-        ]
-      }
-    ],
-    "pricing": {
-      "summary": "Pricing published on the vendor site; open the pricing link below for current plans.",
-      "currency": "",
-      "billing_models": [],
-      "tiers": []
-    },
-    "product_active": true,
-    "ci_runners": false,
-    "agent_sandboxes": true,
-    "extracted_at": "2026-12-22T17:09:21.267Z",
-    "scrape_url": "https://docs.lightcone.ai",
-    "source": "inventory",
-    "firecrawl_error": "DNS resolution failed for hostname \"docs.lightcone.ai\". This means the domain name could not be translated to an IP address. Possible causes: (1) The domain name is misspelled (check for typos), (2) The domain does not exist or has expired, (3) The DNS servers are temporarily unavailable, or (4) The domain was recently registered and DNS has not propagated yet. Please verify the URL is correct and the website exists."
   },
   "lightning-ai-sandbox": {
     "company_description": "Lightning AI provides an integrated platform for AI development, including GPUs on demand, collaborative tools, and enterprise-grade solutions. It specializes in running AI workflows, offering scalable compute resources for organizations, from individual projects to large-scale deployments.",
@@ -24669,39 +24570,6 @@
     "scrape_url": "https://vela-secure.vercel.app",
     "extracted_at": "2026-12-22T16:59:56.983Z",
     "source": "firecrawl"
-  },
-  "ventaw": {
-    "company_description": "Ventaw — Hosted sandbox platforms. Offers linux, microvm environments.",
-    "docs_url": "https://www.ventaw.com/docs",
-    "funding": {
-      "is_bootstrapped": false,
-      "round": "UNKNOWN",
-      "funding_notes": ""
-    },
-    "services": [
-      {
-        "name": "Ventaw",
-        "description": "Hosted sandbox platforms",
-        "isolation_summary": "Firecracker microVM · KVM hardware VM · firecracker",
-        "categories": [
-          "linux",
-          "microvm"
-        ]
-      }
-    ],
-    "pricing": {
-      "summary": "Pricing published on the vendor site; open the pricing link below for current plans.",
-      "currency": "",
-      "billing_models": [],
-      "tiers": []
-    },
-    "product_active": true,
-    "ci_runners": false,
-    "agent_sandboxes": true,
-    "extracted_at": "2026-12-22T17:11:49.931Z",
-    "scrape_url": "https://www.ventaw.com/docs",
-    "source": "inventory",
-    "firecrawl_error": "The URL failed to load in the browser with error code \"ERR_TUNNEL_CONNECTION_FAILED\". Firecrawl encountered an internal proxy error while establishing the tunnel. This is an internal Firecrawl proxy error. Please retry or contact support."
   },
   "vercel-sandbox": {
     "company_description": "Vercel provides a platform for deploying and scaling web applications with features like serverless functions, a CDN, and continuous deployment options.",
