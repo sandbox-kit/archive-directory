@@ -5,6 +5,7 @@
 import { readFileSync, writeFileSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
+import { pickScrapeUrl } from "./pick-scrape-url.ts";
 
 const repoRoot = join(dirname(fileURLToPath(import.meta.url)), "..");
 const providersPath = join(repoRoot, "public", "agent-sandbox-providers.json");
@@ -111,7 +112,7 @@ function inventoryProfile(row: ProviderRow): Profile {
     ci_runners: caps.includes("ci_runner"),
     agent_sandboxes: true,
     extracted_at: new Date().toISOString(),
-    scrape_url: row.website,
+    scrape_url: pickScrapeUrl(row),
     source: "inventory",
   };
 }

@@ -4,7 +4,11 @@ import type { SandboxProvider } from "@/schemas/provider";
 
 type Props = { provider: SandboxProvider };
 
+/** Discovery provenance is hidden until we surface it with better UX. */
+const SHOW_DISCOVERY_IN_UI = false;
+
 export function ProviderDetailDiscovery({ provider }: Props) {
+  if (!SHOW_DISCOVERY_IN_UI) return null;
   const items = provider.discovery ?? [];
   if (items.length === 0) return null;
 

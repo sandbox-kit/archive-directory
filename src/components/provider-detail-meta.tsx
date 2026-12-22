@@ -6,7 +6,12 @@ type Props = {
   companyProfile: ProviderCompanyProfile | null;
 };
 
+/** Provenance and capability flags are hidden until we surface them with better UX. */
+const SHOW_META_IN_UI = false;
+
 export function ProviderDetailMeta({ provider, companyProfile }: Props) {
+  if (!SHOW_META_IN_UI) return null;
+
   const parts: string[] = [];
 
   if (companyProfile?.product_active === false) {

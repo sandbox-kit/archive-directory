@@ -59,6 +59,46 @@ export function providerHasPricingDoc(
   );
 }
 
+/** Primary documentation hub for detail UI (profile URL wins, then inventory docs). */
+export function primaryProviderDocumentation(
+  docs: readonly ProviderDocLink[] | undefined,
+  profileDocsUrl?: string | null,
+): ProviderDocLink | null {
+  const profile = profileDocsUrl?.trim();
+  const list = docs ?? [];
+
+  if (profile) {
+    const link = profile.replace(/\/$/, "");
+    const match = list.find((d) => docLinkKey(d.link) === docLinkKey(link));
+    return {
+      description: match?.description ?? "Documentation hub",
+      link,
+    };
+  }
+
+  const byDescription = list.find((d) =>
+    /documentation/i.test(d.description ?? ""),
+  );
+  if (byDescription) {
+    return {
+      description: byDescription.description,
+      link: byDescription.link.replace(/\/$/, ""),
+    };
+  }
+
+  const byLink = list.find((d) =>
+    /\/docs\b|\.docs\.|documentation/i.test(d.link),
+  );
+  if (byLink) {
+    return {
+      description: byLink.description,
+      link: byLink.link.replace(/\/$/, ""),
+    };
+  }
+
+  return null;
+}
+
 /** Turn curated `sources` URLs into doc links when they look like docs/pricing. */
 export function inferDocsFromSources(
   sources: readonly string[] | undefined,

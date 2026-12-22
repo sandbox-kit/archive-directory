@@ -10,7 +10,11 @@ type Props = {
   companyProfile: ProviderCompanyProfile | null;
 };
 
+/** Inventory funding fields are hidden until data quality improves. */
+const SHOW_FUNDING_IN_UI = false;
+
 export function ProviderDetailFunding({ provider, companyProfile }: Props) {
+  if (!SHOW_FUNDING_IN_UI) return null;
   const funding = companyProfile?.funding;
   const legacy = provider.funding ?? [];
   const hasStructured =

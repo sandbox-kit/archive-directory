@@ -7,6 +7,7 @@
  *   npx tsx scripts/enrich-company-profiles.ts
  *   npx tsx scripts/enrich-company-profiles.ts --limit 5
  *   npx tsx scripts/enrich-company-profiles.ts --slug e2b
+ *   npx tsx scripts/enrich-company-profiles.ts --force-inventory
  */
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { dirname, join } from "node:path";
@@ -15,6 +16,7 @@ import {
   PROVIDER_EXTRACT_SCHEMA,
   PROVIDER_EXTRACT_SYSTEM_PROMPT,
 } from "./firecrawl-provider-schema.ts";
+import { pickScrapeUrl } from "./pick-scrape-url.ts";
 
 const repoRoot = join(dirname(fileURLToPath(import.meta.url)), "..");
 const providersPath = join(repoRoot, "public", "agent-sandbox-providers.json");
@@ -101,6 +103,7 @@ function parseArgs(argv: string[]) {
   let slugFilter: string | undefined;
   let concurrency = 2;
   let force = false;
+  let forceInventory = false;
   for (let i = 2; i < argv.length; i++) {
     const a = argv[i];
     if (a === "--limit" && argv[i + 1]) limit = Number(argv[++i]);
@@ -108,8 +111,9 @@ function parseArgs(argv: string[]) {
     else if (a === "--concurrency" && argv[i + 1])
       concurrency = Math.max(1, Number(argv[++i]));
     else if (a === "--force") force = true;
+    else if (a === "--force-inventory") forceInventory = true;
   }
-  return { limit, slugFilter, concurrency, force };
+  return { limit, slugFilter, concurrency, force, forceInventory };
 }
 
 function loadProfiles(): ProfilesMap {
@@ -171,31 +175,6 @@ function needsFirecrawlEnrichment(
     return false;
   }
   return true;
-}
-
-function pickScrapeUrl(row: ProviderRow): string {
-  const docs = row.docs ?? [];
-  const website = row.website.replace(/\/$/, "");
-  const isGithubBlob = (url: string) => url.includes("github.com") && url.includes("/blob/");
-  const pricing = docs.find(
-    (d) =>
-      /pricing|billing/i.test(d.description ?? "") &&
-      d.link &&
-      !isGithubBlob(d.link),
-  );
-  const docsHub = docs.find(
-    (d) =>
-      /documentation hub/i.test(d.description ?? "") &&
-      d.link &&
-      !isGithubBlob(d.link),
-  );
-  if (pricing?.link) return pricing.link.replace(/\/$/, "");
-  if (docsHub?.link) return docsHub.link.replace(/\/$/, "");
-  if (!website.includes("github.com")) return website;
-  const ghRepo = docs.find(
-    (d) => d.link.includes("github.com") && !isGithubBlob(d.link),
-  );
-  return ghRepo?.link.replace(/\/$/, "") ?? website;
 }
 
 let throttleChain: Promise<void> = Promise.resolve();
@@ -308,7 +287,8 @@ async function mapPool<T, R>(
 }
 
 async function main() {
-  const { limit, slugFilter, concurrency, force } = parseArgs(process.argv);
+  const { limit, slugFilter, concurrency, force, forceInventory } =
+    parseArgs(process.argv);
   const providers = JSON.parse(readFileSync(providersPath, "utf8")) as ProviderRow[];
   const profiles = ensureProviderStubs(loadProfiles(), providers);
   const sessionUpdates: ProfilesMap = {};
@@ -319,7 +299,11 @@ async function main() {
   if (slugFilter) {
     queue = queue.filter((p) => p.slug.toLowerCase() === slugFilter);
   }
-  if (!force) {
+  if (force) {
+    // scrape every slug in queue
+  } else if (forceInventory) {
+    queue = queue.filter((p) => profiles[p.slug]?.source === "inventory");
+  } else {
     queue = queue.filter((p) => needsFirecrawlEnrichment(profiles[p.slug]));
   }
   if (limit !== undefined && limit > 0) {

@@ -1,8 +1,6 @@
 import { Link, useLoaderData } from "react-router-dom";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
-import { ProviderDetailDiscovery } from "@/components/provider-detail-discovery";
-import { ProviderDetailDocs } from "@/components/provider-detail-docs";
 import { ProviderDetailFunding } from "@/components/provider-detail-funding";
 import { ProviderDetailHero } from "@/components/provider-detail-hero";
 import { ProviderDetailMeta } from "@/components/provider-detail-meta";
@@ -71,8 +69,6 @@ export function ProviderDetailPage() {
             provider={provider}
             companyProfile={companyProfile}
           />
-          <ProviderDetailDocs provider={provider} />
-          <ProviderDetailDiscovery provider={provider} />
           <ProviderDetailMeta
             provider={provider}
             companyProfile={companyProfile}

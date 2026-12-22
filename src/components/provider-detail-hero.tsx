@@ -4,6 +4,7 @@ import { ProviderIcon } from "@/components/provider-icon";
 import { ProviderMetaChips } from "@/components/provider-meta-chips";
 import { displayDomain } from "@/lib/domain";
 import { providerTitle } from "@/lib/provider-display";
+import { primaryProviderDocumentation } from "@/schemas/provider-docs";
 
 type Props = {
   provider: SandboxProvider;
@@ -15,10 +16,10 @@ export function ProviderDetailHero({ provider, companyProfile }: Props) {
   const domain = displayDomain(provider.website);
   const tagline =
     companyProfile?.company_description?.trim() || undefined;
-  const docsUrl =
-    companyProfile?.docs_url?.trim() ||
-    provider.docs?.find((d) => /documentation/i.test(d.description ?? ""))
-      ?.link;
+  const docsUrl = primaryProviderDocumentation(
+    provider.docs,
+    companyProfile?.docs_url,
+  )?.link;
 
   return (
     <header
